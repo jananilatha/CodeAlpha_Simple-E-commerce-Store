@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders — CodeAlpha_EcommerceStore</title>
+    <meta name="description" content="Track your order history, shipment status, and store administration tools." />
+    <meta property="og:title" content="My Orders — CodeAlpha_EcommerceStore" />
+    <meta property="og:description" content="View order history and delivery status on CodeAlpha_EcommerceStore." />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-wordmark">CodeAlpha Store</a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/orders" class="is-active">Orders</a>
+          <a href="/#about">About</a>
+        </nav>
+        <div class="header-actions">
+          <a href="/cart" class="icon-btn" aria-label="Shopping cart">
+            <span>Cart</span>
+            <span class="cart-count" data-cart-count>0</span>
+          </a>
+          <div id="nav-auth-slot"><a href="/login" class="icon-btn">Sign In</a></div>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle menu">&#9776;</button>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/orders">My Orders</a>
+          <div id="mobile-auth-slot"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Account History</p>
+            <h1 class="section-title">My Orders</h1>
+            <p id="orders-user-subtitle" style="color:var(--text-secondary); margin:0.375rem 0 0;"></p>
+          </div>
+          <a href="/shop" class="section-link">Continue Shopping</a>
+        </div>
+
+        <div id="admin-claim-card" class="surface-panel sr-only" style="margin-bottom:2rem;">
+          <h2 style="font-family:var(--font-display); font-size:1.125rem; margin:0 0 0.5rem;">First-Run Store Admin Setup</h2>
+          <p style="color:var(--text-secondary); font-size:0.9375rem; margin:0 0 1rem;">
+            No store administrator has been claimed yet. Activate admin access on your account to add/edit/delete products and update order statuses.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <input id="admin-setup-code" type="text" class="input" style="max-width:260px;" placeholder="Setup code (if configured in .env)" />
+            <button type="button" id="claim-admin-btn" class="btn btn-primary btn-sm">Activate Store Admin</button>
+          </div>
+        </div>
+
+        <div id="my-orders-list">
+          <div class="skeleton"></div>
+        </div>
+
+        <section id="admin-dashboard-section" class="section section-bordered sr-only" style="margin-top:3rem;">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">Store Management</p>
+              <h2 class="section-title">Admin Console</h2>
+            </div>
+          </div>
+
+          <div class="two-col-layout" style="margin-bottom:2.5rem;">
+            <form id="admin-product-form" class="surface-panel">
+              <input type="hidden" id="admin-product-id" value="" />
+              <h3 id="admin-form-title" style="font-family:var(--font-display); margin:0 0 1rem;">Add New Product</h3>
+              <div class="field">
+                <label for="prod-name">Product Name</label>
+                <input id="prod-name" name="name" type="text" class="input" required />
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="prod-category">Category</label>
+                  <select id="prod-category" name="category" class="select" required>
+                    <option value="Audio">Audio</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Workspace">Workspace</option>
+                    <option value="Everyday Carry">Everyday Carry</option>
+                    <option value="Home & Living">Home &amp; Living</option>
+                    <option value="Apparel">Apparel</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="prod-price">Price (&#8377;)</label>
+                  <input id="prod-price" name="price" type="number" step="1" min="1" class="input" required />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="prod-stock">Stock Quantity</label>
+                  <input id="prod-stock" name="stock" type="number" min="0" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="prod-image">Image Path / URL</label>
+                  <input id="prod-image" name="image_url" type="text" class="input" placeholder="/images/products/mono-speaker.svg" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="prod-desc">Description</label>
+                <textarea id="prod-desc" name="description" class="textarea" required minlength="10"></textarea>
+              </div>
+              <div style="display:flex; gap:0.75rem;">
+                <button type="submit" class="btn btn-primary">Save Product</button>
+                <button type="button" id="admin-cancel-edit" class="btn btn-secondary sr-only">Cancel Edit</button>
+              </div>
+            </form>
+
+            <div>
+              <h3 style="font-family:var(--font-display); margin:0 0 1rem;">Customer Orders</h3>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Update</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-orders-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-family:var(--font-display); margin:0 0 1rem;">Catalog Inventory</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom" style="margin-top:0; border-top:0; padding-top:0;">
+        <span>&copy; 2026 CodeAlpha_EcommerceStore</span>
+        <span><a href="/">Home</a> · <a href="/shop">Shop</a> · <a href="/cart">Cart</a></span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/orders.js"></script>
+  </body>
+</html>

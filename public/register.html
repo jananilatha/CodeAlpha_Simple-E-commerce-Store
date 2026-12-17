@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — CodeAlpha_EcommerceStore</title>
+    <meta name="description" content="Register a new CodeAlpha_EcommerceStore account to save your cart and track orders." />
+    <meta property="og:title" content="Create Account — CodeAlpha_EcommerceStore" />
+    <meta property="og:description" content="Create your CodeAlpha_EcommerceStore account." />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-wordmark">CodeAlpha Store</a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/orders">Orders</a>
+          <a href="/#about">About</a>
+        </nav>
+        <div class="header-actions">
+          <a href="/cart" class="icon-btn" aria-label="Shopping bag">
+            <span>Bag</span>
+            <span class="cart-count" data-cart-count>0</span>
+          </a>
+          <a href="/login" class="icon-btn">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="auth-wrap surface-panel">
+        <p class="section-kicker">New Customer</p>
+        <h1 style="font-family:var(--font-display); font-size:1.75rem; margin:0 0 0.5rem;">Create Account</h1>
+        <p style="color:var(--text-secondary); margin:0 0 1.5rem; font-size:0.9375rem;">
+          Save items across devices and complete orders with Cash on Delivery or Card.
+        </p>
+
+        <div id="auth-error" class="alert alert-error sr-only" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" class="input" required minlength="2" placeholder="Alex Morgan" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" class="input" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" class="input" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password" />
+              <button type="button" class="password-toggle" id="toggle-reg-pw">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" class="input" required minlength="6" placeholder="Repeat password" autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem;">Create Account</button>
+        </form>
+
+        <p style="margin:1.25rem 0 0; font-size:0.9375rem; color:var(--text-secondary); text-align:center;">
+          Already have an account? <a href="/login" style="color:var(--text-primary); font-weight:600; text-decoration:underline;">Sign in</a>
+        </p>
+      </div>
+    </main>
+
+    <script type="module">
+      import { initAuthNavbar, initRegisterPage } from '/js/auth.js';
+      import { initLayoutChrome } from '/js/store.js';
+      initLayoutChrome();
+      initAuthNavbar();
+      initRegisterPage();
+
+      const pwInput = document.getElementById('password');
+      const toggleBtn = document.getElementById('toggle-reg-pw');
+      if (pwInput && toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const hidden = pwInput.type === 'password';
+          pwInput.type = hidden ? 'text' : 'password';
+          toggleBtn.textContent = hidden ? 'Hide' : 'Show';
+        });
+      }
+    </script>
+  </body>
+</html>

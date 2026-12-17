@@ -1,0 +1,6 @@
+{
+  "name": "CodeAlpha_EcommerceStore",
+  "description": "CodeAlpha_EcommerceStore — A modern full-stack e-commerce store built with HTML, CSS, vanilla JavaScript, Express.js, and SQLite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

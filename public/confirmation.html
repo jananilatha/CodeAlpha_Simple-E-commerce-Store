@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation — CodeAlpha_EcommerceStore</title>
+    <meta name="description" content="Your order receipt and shipment confirmation details on CodeAlpha_EcommerceStore." />
+    <meta property="og:title" content="Order Confirmation — CodeAlpha_EcommerceStore" />
+    <meta property="og:description" content="Order confirmation and itemized receipt." />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-wordmark">CodeAlpha Store</a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/orders" class="is-active">Orders</a>
+          <a href="/#about">About</a>
+        </nav>
+        <div class="header-actions">
+          <a href="/cart" class="icon-btn" aria-label="Shopping cart">
+            <span>Cart</span>
+            <span class="cart-count" data-cart-count>0</span>
+          </a>
+          <div id="nav-auth-slot"><a href="/login" class="icon-btn">Sign In</a></div>
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle menu">&#9776;</button>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div class="mobile-drawer-links">
+          <a href="/">Home</a>
+          <a href="/shop">Shop</a>
+          <a href="/orders">My Orders</a>
+          <div id="mobile-auth-slot"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container" id="confirmation-container">
+        <div class="skeleton" style="max-width:780px; margin:0 auto;"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom" style="margin-top:0; border-top:0; padding-top:0;">
+        <span>&copy; 2026 CodeAlpha_EcommerceStore</span>
+        <span><a href="/">Home</a> · <a href="/orders">My Orders</a></span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/confirmation.js"></script>
+  </body>
+</html>
